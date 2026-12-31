@@ -1286,6 +1286,27 @@
   </div>
 <div id="combo-burst" class="combo-burst" aria-live="polite"><div id="combo-title" class="combo-title"></div><div id="combo-sub" class="combo-sub"></div></div>
 <script>
+  (() => {
+    const examEnabled = false;
+    const mode = new URLSearchParams(window.location.search).get("mod")?.toLowerCase();
+    const examRequested = mode === "sinav" || mode === "sınav" ||
+      window.location.hash.toLowerCase() === "#sinav";
+
+    if (!examEnabled && examRequested) {
+      document.title = "Cevher 1 Yarışması";
+      const notice = document.createElement("main");
+      notice.style.cssText = "max-width:36rem;margin:12vh auto;padding:1.5rem;text-align:center";
+      const heading = document.createElement("h1");
+      heading.textContent = "Sınav bağlantısı şu anda kapalı";
+      const quizLink = document.createElement("a");
+      quizLink.className = "btn";
+      quizLink.href = window.location.pathname;
+      quizLink.textContent = "Quize Git";
+      notice.append(heading, quizLink);
+      document.body.replaceChildren(notice);
+      return;
+    }
+
     // Tüm öğrencilerin sonuçlarını yalnızca öğretmenin görebileceği bir Google E-Tablo'da toplamak için Google Apps Script Web App URL'nizi buraya yapıştırın.
     const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxuqtcj51glad7jFP_R2sNdA9vlQes_9SdKbCGjbLK7HE-XAD7Q7iQ6F_utaOIZkzqKeA/exec";
     const STREAK_BONUS_AT = 3;
@@ -2802,6 +2823,7 @@ const VOICE_CLIPS = {"quizWelcome": "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UA
       renderTeacher();
       show("screen-teacher");
     }
+  })();
   </script>
 </body>
 </html>
