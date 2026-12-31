@@ -1,0 +1,21 @@
+# Bağımlılıklar (npm install ile yeniden kurulur)
+node_modules/
+
+# Canlı veritabanı (öğrenci puanları, coinler vb. — repoya girmemeli)
+data/db.json
+data/*.tmp
+data/*.bak
+
+# Ortam değişkenleri / şifreler
+.env
+.env.*
+
+# Geliştirme araçları (siteye ait değil)
+.agents/
+awesome-antigravity/
+
+# İşletim sistemi / editör dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
