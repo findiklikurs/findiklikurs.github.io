@@ -820,14 +820,14 @@
       margin-bottom: 12px;
     }
     .rank-emblem {
-      width: 56px;
-      height: 56px;
-      flex: 0 0 56px;
+      width: 68px;
+      height: 68px;
+      flex: 0 0 68px;
       border-radius: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.75rem;
+      font-size: 2.15rem;
       color: #fff;
       box-shadow: inset 0 2px 4px rgba(255,255,255,0.45), 0 6px 14px rgba(15,23,42,0.16);
       border: 2px solid rgba(255,255,255,0.75);
@@ -921,59 +921,119 @@
       border: 1px solid #cbd5e1;
       color: #475569;
     }
-    .student-strip {
+    .quiz-profile-hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #fffdf8, #f8fafc);
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    }
+    .quiz-profile-hero.tier-bronze {
+      background: linear-gradient(145deg, #fff7ed 0%, #ffedd5 55%, #fef3c7 100%);
+      border-color: #d97706;
+      box-shadow: 0 12px 28px rgba(180, 83, 9, 0.22);
+    }
+    .quiz-profile-hero.tier-silver {
+      background: linear-gradient(145deg, #f8fafc 0%, #e2e8f0 60%, #f1f5f9 100%);
+      border-color: #94a3b8;
+    }
+    .quiz-profile-hero.tier-gold {
+      background: linear-gradient(145deg, #fefce8 0%, #fef08a 55%, #fde68a 100%);
+      border-color: #eab308;
+    }
+    .quiz-profile-hero.tier-diamond {
+      background: linear-gradient(145deg, #ecfeff 0%, #cffafe 55%, #dbeafe 100%);
+      border-color: #06b6d4;
+    }
+    .quiz-profile-hero.tier-cevher {
+      background: linear-gradient(145deg, #faf5ff 0%, #ede9fe 55%, #fef3c7 100%);
+      border-color: #8b5cf6;
+    }
+    .hero-emblem {
+      width: 72px;
+      height: 72px;
+      flex: 0 0 72px;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      color: #fff;
+      box-shadow: inset 0 2px 6px rgba(255,255,255,0.5), 0 8px 18px rgba(15,23,42,0.18);
+      border: 3px solid rgba(255,255,255,0.85);
+    }
+    .hero-body { flex: 1; min-width: 0; }
+    .hero-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 8px 12px;
-      margin-bottom: 12px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #fff7ed, #f8fafc);
-      border: 1px solid #fed7aa;
+      flex-wrap: wrap;
     }
-    .student-strip-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-    .student-strip-icon {
-      width: 30px;
-      height: 30px;
-      flex: 0 0 30px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      color: #fff;
-    }
-    .student-strip-name {
-      font-size: 0.88rem;
+    .hero-name {
+      font-size: 1.3rem;
       font-weight: 900;
       color: #0f172a;
+      line-height: 1.2;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .student-strip-right {
+    .hero-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .hero-rank-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .student-strip-rank {
-      padding: 3px 9px;
+      gap: 7px;
+      padding: 7px 16px;
       border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 800;
+      font-size: 1rem;
+      font-weight: 900;
       color: #fff;
+      letter-spacing: 0.01em;
+      box-shadow: 0 4px 12px rgba(15,23,42,0.16);
     }
-    .student-strip-xp {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #334155;
+    .hero-xp-big {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #1e293b;
+      background: rgba(255,255,255,0.75);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15,23,42,0.1);
+    }
+    .hero-progress {
+      margin-top: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.12);
+      overflow: hidden;
+    }
+    .hero-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width .45s ease;
+    }
+    .hero-sub {
+      margin-top: 5px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #475569;
+    }
+    @media (max-width: 540px) {
+      .quiz-profile-hero { padding: 14px; gap: 12px; }
+      .hero-emblem { width: 58px; height: 58px; flex: 0 0 58px; font-size: 1.9rem; border-radius: 18px; }
+      .hero-name { font-size: 1.12rem; }
+      .hero-rank-pill { font-size: 0.92rem; padding: 6px 13px; }
     }
 
     .q-meta-row {
@@ -1131,9 +1191,11 @@
       <button id="btn-edit-info" class="btn secondary" type="button">← Bilgileri Düzenle</button>
     </section>
 
+    <!-- STUDENT PROFILE PANEL (OUTSIDE QUIZ CARD) -->
+    <div id="quiz-profile-hero" class="quiz-profile-hero hidden"></div>
+
     <!-- QUIZ SCREEN -->
     <section id="screen-quiz" class="card hidden">
-      <div id="quiz-student-strip" class="student-strip hidden"></div>
       <div class="topbar">
         <div class="hud-group">
           <span id="q-counter" class="hud-chip">Soru 1 / 15</span>
@@ -1574,6 +1636,11 @@
       ["screen-start", "screen-welcome", "screen-quiz", "screen-result", "screen-teacher"].forEach(s => {
         $(s).classList.toggle("hidden", s !== id);
       });
+      const hero = $("quiz-profile-hero");
+      if (hero) {
+        const showHero = (id === "screen-quiz") && Boolean(student && student.name);
+        hero.classList.toggle("hidden", !showHero);
+      }
     }
 
     function readStorage() {
@@ -2489,18 +2556,25 @@ const VOICE_CLIPS = {"quizWelcome": "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UA
     }
 
     function renderStudentStrip() {
-      const strip = $("quiz-student-strip");
-      if (!strip || !student || !student.name) return;
+      const hero = $("quiz-profile-hero");
+      if (!hero || !student || !student.name) return;
       const info = getRankInfo(student.xp);
-      strip.classList.remove("hidden");
-      strip.innerHTML =
-        `<div class="student-strip-left">` +
-          `<span class="student-strip-icon rank-emblem ${info.tierClass}" style="width:30px;height:30px;border-radius:10px;font-size:1rem;">${info.icon}</span>` +
-          `<span class="student-strip-name">${escapeHtml(student.name)}</span>` +
-        `</div>` +
-        `<div class="student-strip-right">` +
-          `<span class="student-strip-rank rank-pill ${info.tierClass}" style="padding:3px 9px;font-size:0.76rem;">${info.name}</span>` +
-          `<span class="student-strip-xp">${info.xp.toLocaleString("tr-TR")} XP</span>` +
+      const nextText = info.nextName
+        ? `${info.nextName} rütbesine ${info.remain.toLocaleString("tr-TR")} XP kaldı`
+        : "Zirvedesin! Cevher rütbesine ulaştın.";
+      hero.className = `quiz-profile-hero ${info.tierClass}`;
+      hero.innerHTML =
+        `<div class="hero-emblem rank-emblem ${info.tierClass}">${info.icon}</div>` +
+        `<div class="hero-body">` +
+          `<div class="hero-top">` +
+            `<div class="hero-name">${escapeHtml(student.name)}</div>` +
+          `</div>` +
+          `<div class="hero-meta-row">` +
+            `<span class="hero-rank-pill rank-pill ${info.tierClass}">${info.icon} ${info.name}</span>` +
+            `<span class="hero-xp-big">${info.xp.toLocaleString("tr-TR")} XP</span>` +
+          `</div>` +
+          `<div class="hero-progress"><div class="hero-progress-fill rank-bar-fill ${info.tierClass}" style="width:${info.pct}%"></div></div>` +
+          `<div class="hero-sub">${nextText}</div>` +
         `</div>`;
     }
 
